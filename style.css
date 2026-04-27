@@ -1,0 +1,383 @@
+/* GENERAL */
+body {
+  margin:0;
+  font-family:Arial;
+  overflow-x:hidden;
+  background:#0D0D0D;   /* BLACK */
+  color:#FFFFFF;        /* WHITE TEXT */
+}
+
+/* HEADER */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px;
+  background:#000; /* PURE BLACK */
+  color:#D4AF37;   /* GOLD TEXT */
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+nav a {
+  color:#FFFFFF;
+  margin:10px;
+  text-decoration:none;
+  position:relative;
+  transition:0.3s;
+}
+
+nav a:hover {color:#D4AF37;}
+
+nav a::after {
+  content:'';
+  width:0;
+  height:2px;
+  background:#D4AF37; /* GOLD */
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  transition:0.3s;
+}
+
+nav a:hover::after {width:100%;}
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#FFFFFF;
+}
+
+.bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: -2;
+}
+
+.overlay {
+  position:absolute;
+  width:100%;
+  height:100%;
+ background: transparent;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* HERO TEXT */
+.hero-content h2 {
+  color:#D4AF37; /* GOLD TITLE */
+}
+
+.hero-content {
+  position:relative;
+  z-index:1;
+  animation:fadeIn 2s;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(30px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* BUTTON */
+.btn {
+  background:#D4AF37;  /* GOLD BUTTON */
+  color:#000;          /* BLACK TEXT */
+  padding:12px 20px;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+  border-radius:5px;
+}
+
+.btn:hover {
+  background:#FFD700;  /* LIGHT GOLD */
+  transform:scale(1.05);
+  box-shadow:0 5px 15px rgba(212,175,55,0.4);
+}
+
+/* SERVICES */
+#services {
+  text-align:center;
+}
+
+#services h2 {
+  color:#D4AF37;
+}
+
+.slide-track {
+  display:flex;
+  animation: scroll 20s linear infinite;
+}
+
+.slide {
+  width:250px;
+  margin:10px;
+  flex-shrink:0;
+}
+
+.slide img {
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+  border:2px solid #D4AF37; /* GOLD BORDER */
+}
+
+/* ANIMATION */
+@keyframes scroll {
+  0% {transform:translateX(0);}
+  100% {transform:translateX(-50%);}
+}
+
+/* FORM */
+section {
+  padding:40px;
+}
+
+input,select {
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  background:#1a1a1a;
+  color:#fff;
+  border:1px solid #D4AF37;
+  border-radius:5px;
+}
+
+/* WHATSAPP */
+.whatsapp {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:white;
+  padding:15px;
+  border-radius:50%;
+}
+
+/* FOOTER */
+footer {
+  background:#000;
+  color:#D4AF37;
+  text-align:center;
+  padding:10px;
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+.popup-box {
+  background:#111;
+  color:#fff;
+  padding:30px;
+  border-radius:10px;
+  width:300px;
+  border:2px solid #D4AF37;
+}
+
+.popup-box input {
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+
+/* SERVICES SELECT */
+.service-select {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+}
+
+.service-option {
+  border:2px solid #D4AF37;
+  padding:10px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.service-option:hover {
+  background:#D4AF37;
+  color:#000;
+}
+
+.service-option.selected {
+  background:#D4AF37;
+  color:#000;
+}
+
+/* MAP */
+#map {
+  width:100%;
+  height:300px;
+  border:2px solid #D4AF37;
+  border-radius:10px;
+  margin-top:20px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  header {flex-direction:column;}
+
+  nav {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .slide {width:200px;}
+
+  .hero-content h2{
+    font-size:24px;
+  }
+
+  form input, form select, button{
+    width:100%;
+    margin:10px 0;
+  }
+}
+
+/* BONUS */
+.slide-track:hover {
+  animation-play-state: paused;
+}
+/* HERO CINEMATIC */
+.hero {
+  position:relative;
+  height:100vh;
+  overflow:hidden;
+}
+
+.bg-video {
+  filter: brightness(0.4) contrast(1.2);
+}
+
+/* TEXT ANIMATION */
+.hero-content h2 {
+  font-size:50px;
+  letter-spacing:2px;
+  animation: slideUp 1.5s ease;
+}
+
+.sub {
+  font-size:20px;
+  opacity:0.8;
+  animation: fadeIn 2s ease;
+}
+
+@keyframes slideUp {
+  from {transform:translateY(50px); opacity:0;}
+  to {transform:translateY(0); opacity:1;}
+}
+/* LOADER */
+#loader {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#161515;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.car {
+  font-size:50px;
+  animation: drive 2s infinite linear;
+}
+
+@keyframes drive {
+  0% {transform:translateX(-200px);}
+  100% {transform:translateX(200px);}
+}
+@media (max-width: 768px) {
+    /* 1. Header stack aagaama scroll panna */
+    header {
+        justify-content: space-between;
+        padding: 10px !important;
+        flex-wrap: nowrap !important; /* Stack aagatha */
+        overflow-x: auto; /* Space pathala na horizontal scroll aagum */
+    }
+
+    header h1 {
+        font-size: 1rem;
+        white-space: nowrap;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: nowrap !important;
+    }
+
+    nav a {
+        font-size: 12px;
+        margin: 0 5px !important;
+        white-space: nowrap;
+    }
+
+    /* 2. Calculator and Tracker Side-by-Side (Horizontal Scroll) */
+    section[style*="display: grid"] {
+        display: flex !important; /* Grid mathi flex pannanum */
+        flex-direction: row !important; /* Vertical-ah pogaama horizontal-ah pogum */
+        overflow-x: auto; /* Side-la scroll panni paathukalam */
+        gap: 15px;
+        padding: 15px !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    section[style*="display: grid"] > div {
+        min-width: 280px; /* Card size fixed-ah irukkum, stack aagaathu */
+        flex-shrink: 0;
+    }
+
+    /* 3. Service Slides already horizontal thaan irukku, so athu problem illa */
+    
+    /* 4. Form inputs-um side-by-side venum na (optional) */
+    #bookingForm {
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 10px;
+    }
+    
+    #bookingForm input {
+        min-width: 150px;
+    }
+
+    /* 5. Animation and Map width-ah adjust panna */
+    lottie-player {
+        width: 150px !important;
+        height: 150px !important;
+    }
+}
+
+/* Scrollbar hide panna (optional, for clean look) */
+section::-webkit-scrollbar {
+    display: none;
+}

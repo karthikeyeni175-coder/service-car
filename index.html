@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+<title>Car Service Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header style="padding: 20px; background: #111; display: flex; justify-content: space-between; align-items: center; position: fixed; top: 0; width: 100%; z-index: 1000; box-sizing: border-box; border-bottom: 1px solid #ffd700;">
+    <h1>🚗 Car Service Pro</h1>
+    <nav>
+        <a href="#home" style="color:white; margin:0 10px; text-decoration:none;">Home</a>
+        <a href="#services" style="color:white; margin:0 10px; text-decoration:none;">Services</a>
+        <a href="#booking" style="color:white; margin:0 10px; text-decoration:none;">Book</a>
+        <a href="#contact" style="color:white; margin:0 10px; text-decoration:none;">Contact</a>
+        <a href="#" onclick="openLogin()" style="color:white; margin:0 10px; text-decoration:none;">Admin</a>
+    </nav>
+</header>
+
+<div style="margin-top: 80px;"></div>
+
+<section id="home" class="hero">
+  
+  <video autoplay muted loop class="bg-video">
+    <source src="https://www.pexels.com/download/video/7727416/" type="video/mp4">
+  </video>
+
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <h2 class="glow">Premium Car Service</h2>
+    <p class="sub">Luxury Experience Like Never Before</p>
+    <a href="#booking" class="btn">Book Now</a>
+  </div>
+  <div class="car-animation-container" style="display: flex; justify-content: center; align-items: center; padding: 50px 0;">
+    <lottie-player 
+        src="https://assets10.lottiefiles.com/packages/lf20_96bovdur.json"  
+        background="transparent"  
+        speed="1"  
+        style="width: 300px; height: 300px;"  
+        loop  
+        autoplay>
+    </lottie-player>
+</div>
+
+<style>
+/* Car animation mella float aagura maari effect */
+lottie-player {
+    filter: drop-shadow(0px 10px 20px rgba(255, 215, 0, 0.3)); /* Gold shadow to match your theme */
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+</style>
+
+</section>
+<section id="services">
+  <h2>Our Services</h2>
+
+<div class="slide-track">
+
+
+  <!-- ORIGINAL -->
+  <div class="slide">
+    <img src="https://parkers-images.bauersecure.com/wp-images/177357/gettyimages-adding-engine-oil.jpg">
+    <p>Oil Change</p>
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+    <p>Full Service</p>
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc">
+    <p>AC Repair</p>
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1493238792000-8113da705763">
+    <p>Brake Service</p>
+  </div>
+
+  <!-- DUPLICATE (MUST for smooth loop) -->
+  <div class="slide">
+    <img src="https://parkers-images.bauersecure.com/wp-images/177357/gettyimages-adding-engine-oil.jpg">
+    <p>Oil Change</p>
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+    <p>Full Service</p>
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc">
+    <p>AC Repair</p>
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1493238792000-8113da705763">
+    <p>Brake Service</p>
+  </div>
+
+</div>
+</section>
+  <section id="experts" style="background: #111;">
+    <h2 style="text-align: center; color: #ffd700;">Meet Our Experts</h2>
+    <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+        <div style="width: 200px; padding: 15px; background: #222; border-radius: 8px; text-align: center;">
+            <div style="width: 80px; height: 80px; background: #555; border-radius: 50%; margin: 0 auto 10px;"></div>
+            <h4>Kumar R</h4>
+            <p style="color: #aaa; font-size: 14px;">Senior Mechanic</p>
+        </div>
+        <div style="width: 200px; padding: 15px; background: #222; border-radius: 8px; text-align: center;">
+            <div style="width: 80px; height: 80px; background: #555; border-radius: 50%; margin: 0 auto 10px;"></div>
+            <h4>Suresh K</h4>
+            <p style="color: #aaa; font-size: 14px;">AC Specialist</p>
+        </div>
+    </div>
+</section>
+
+
+
+<style>
+#map {
+  width: 100%;
+  height: 300px;
+}
+</style>
+<!-- GRID SECTION -->
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+
+    <!-- PRICE CALCULATOR -->
+    <div style="padding: 20px; background: #111; border: 1px solid #ffd700; border-radius: 10px;">
+        <h3>Estimate Price Calculator</h3>
+
+        <select id="serviceSelect" style="padding: 10px; width: 100%; margin-bottom: 10px;">
+            <option value="0">Select Service</option>
+            <option value="1500">Full Service - ₹1500</option>
+            <option value="800">Oil Change - ₹800</option>
+            <option value="1200">AC Repair - ₹1200</option>
+            <option value="500">Water Wash - ₹500</option>
+        </select>
+
+        <p>Estimated Total: 
+            <span id="totalPrice" style="color: #ffd700; font-weight: bold;">₹0</span>
+        </p>
+    </div>
+
+    <!-- TRACKING -->
+    <div style="padding: 20px; background: #1a1a1a; border-radius: 10px;">
+        <h3>Track Your Service Status</h3>
+
+        <input type="text" id="bookingId" placeholder="Enter Booking ID" style="padding: 10px; width: 60%;">
+
+        <button onclick="trackStatus()" style="padding: 10px; background: #ffd700; border: none; cursor: pointer;">
+            Track
+        </button>
+
+        <div id="statusResult" style="margin-top: 20px; display: none;">
+            <p>Status: <b id="statusText" style="color: #ffd700;">In Progress</b></p>
+
+            <div style="width: 100%; background: #444; height: 10px; border-radius: 5px;">
+                <div id="progressBar" style="width: 60%; background: #ffd700; height: 100%; border-radius: 5px;"></div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- BOOKING SECTION -->
+<section id="booking">
+
+    <h3>Payment Option</h3>
+
+    <select id="payment">
+        <option value="cash">Cash on Service</option>
+        <option value="upi">UPI</option>
+        <option value="card">Card</option>
+    </select>
+
+    <!-- BILL -->
+    <div style="padding:20px; background:#111; border:1px solid #ffd700; border-radius:10px; margin-top:20px;">
+        <h3>🧾 Generate Bill</h3>
+
+        <input type="text" id="billName" placeholder="Customer Name" style="padding:10px; width:100%; margin-bottom:10px;">
+        <input type="text" id="billPhone" placeholder="Phone Number" style="padding:10px; width:100%; margin-bottom:10px;">
+
+        <select id="billService" style="padding:10px; width:100%; margin-bottom:10px;">
+            <option value="0">Select Service</option>
+            <option value="1500">Full Service - ₹1500</option>
+            <option value="800">Oil Change - ₹800</option>
+            <option value="1200">AC Repair - ₹1200</option>
+            <option value="500">Water Wash - ₹500</option>
+        </select>
+
+        <button onclick="generateBill()" class="btn">Generate Bill</button>
+
+        <div id="billOutput" style="margin-top:20px; display:none; background:#000; padding:15px; border-radius:8px;">
+            <h3 style="color:#ffd700;">Car Service Invoice</h3>
+            <p>Name: <span id="outName"></span></p>
+            <p>Phone: <span id="outPhone"></span></p>
+            <p>Service: <span id="outService"></span></p>
+            <p>Total: ₹<span id="outTotal"></span></p>
+            <p>Date: <span id="outDate"></span></p>
+
+            <button onclick="printBill()" class="btn">🖨 Print</button>
+        </div>
+    </div>
+
+    <!-- BOOK FORM -->
+    <h2 style="margin-top:30px;">Book Appointment</h2>
+
+    <!-- ERROR MESSAGE -->
+    <div id="errorMessage" style="display:none; background:#ff4444; color:white; padding:12px; border-radius:5px; margin-bottom:15px; font-weight:bold;">
+    </div>
+
+    <form id="bookingForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+        <input type="text" id="car" placeholder="Car Model" required>
+
+        <!-- SERVICE SELECTION -->
+        <label style="display:block; margin-top:15px; margin-bottom:10px; font-weight:bold;">Select Services:</label>
+        <div id="serviceContainer" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
+            <label style="display:flex; align-items:center; gap:8px; padding:10px; background:#222; border-radius:5px; cursor:pointer;">
+                <input type="checkbox" name="service" value="Oil Change" class="service-option">
+                <span>Oil Change</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; padding:10px; background:#222; border-radius:5px; cursor:pointer;">
+                <input type="checkbox" name="service" value="Full Service" class="service-option">
+                <span>Full Service</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; padding:10px; background:#222; border-radius:5px; cursor:pointer;">
+                <input type="checkbox" name="service" value="AC Repair" class="service-option">
+                <span>AC Repair</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; padding:10px; background:#222; border-radius:5px; cursor:pointer;">
+                <input type="checkbox" name="service" value="Brake Service" class="service-option">
+                <span>Brake Service</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; padding:10px; background:#222; border-radius:5px; cursor:pointer;">
+                <input type="checkbox" name="service" value="Water Wash" class="service-option">
+                <span>Water Wash</span>
+            </label>
+        </div>
+
+        <input type="date" id="date" placeholder="Select Date" required style="margin-bottom:15px;">
+
+        <button type="submit" class="btn">Book Now</button>
+    </form>
+
+    <!-- MAP (iframe only, no JS needed) -->
+    <h3>Our Location 📍</h3>
+
+    <iframe
+        src="https://www.google.com/maps?q=Madurai&output=embed"
+        width="100%"
+        height="300"
+        style="border:0;">
+    </iframe>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+    <p>📞 9363699227</p>
+    <p>📧 service@email.com</p>
+</section>
+<script>
+// PRICE CALCULATOR
+document.getElementById('serviceSelect').addEventListener('change', function() {
+    document.getElementById('totalPrice').innerText = "₹" + this.value;
+});
+
+// TRACK STATUS
+function trackStatus() {
+    document.getElementById('statusResult').style.display = "block";
+}
+
+// BILL
+function generateBill() {
+    let name = document.getElementById("billName").value;
+    let phone = document.getElementById("billPhone").value;
+    let service = document.getElementById("billService");
+
+    document.getElementById("outName").innerText = name;
+    document.getElementById("outPhone").innerText = phone;
+    document.getElementById("outService").innerText = service.options[service.selectedIndex].text;
+    document.getElementById("outTotal").innerText = service.value;
+    document.getElementById("outDate").innerText = new Date().toLocaleDateString();
+
+    document.getElementById("billOutput").style.display = "block";
+}
+
+// PRINT
+function printBill() {
+    window.print();
+}
+</script>
+
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+
+
+<style>
+/* Pure Gold Filter Logic */
+lottie-player {
+    /* Step-by-step Gold effect: 
+       Sepia(1) makes it yellowish, 
+       Saturate(8) makes it deep gold, 
+       Hue-rotate(5deg) adjusts the warmth */
+    filter: sepia(1) saturate(8) hue-rotate(5deg) brightness(1.1) contrast(1.2) drop-shadow(0 0 25px rgba(255, 215, 0, 0.7));
+    animation: goldFloat 5s ease-in-out infinite;
+}
+
+/* Floating with a premium slow pace */
+@keyframes goldFloat {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.02); }
+}
+
+/* Deep Gold Reflection on the floor */
+.gold-reflection {
+    position: absolute;
+    bottom: 90px;
+    width: 280px;
+    height: 45px;
+    background: radial-gradient(ellipse, rgba(215, 186, 19, 0.5) 0%, transparent 85%);
+    filter: blur(20px);
+    z-index: 1;
+    animation: reflectionPulse 5s ease-in-out infinite;
+}
+
+@keyframes reflectionPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.5); opacity: 0.2; }
+}
+
+/* Subtle Golden Dust/Glow behind the car */
+.gold-dust {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+    z-index: 0;
+}
+</style>
+</section>
+<section id="reviews">
+  <h2>Customer Reviews</h2>
+
+  <input type="text" id="reviewText" placeholder="Write review">
+  
+  <select id="rating">
+    <option value="5">⭐⭐⭐⭐⭐</option>
+    <option value="4">⭐⭐⭐⭐</option>
+    <option value="3">⭐⭐⭐</option>
+  </select>
+
+  <button onclick="addReview()" class="btn">Submit</button>
+
+  <div id="reviewList"></div>
+</section>
+
+<!-- LOGIN POPUP -->
+<div id="loginPopup" class="popup">
+  <div class="popup-box">
+    <h2>🔐 Admin Login</h2>
+    <input id="adminUser" placeholder="Username">
+    <input id="adminPass" type="password" placeholder="Password">
+    <button onclick="login()" class="btn">Login</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL POPUP -->
+<div id="adminPanel" class="popup">
+  <div class="popup-box">
+    <h2>⚙️ Admin Panel</h2>
+
+    <input id="serviceName" placeholder="Service Name">
+    <input id="serviceImg" placeholder="Image URL">
+
+    <button onclick="addService()" class="btn">Add Service</button>
+    <button onclick="logout()" class="btn">Logout</button>
+  </div>
+</div>
+
+
+<section id="dashboard" style="display:none; padding:40px;">
+  <h2>📊 Booking Dashboard</h2>
+  <table border="1" width="100%" id="table">
+    <tr>
+      <th>Name</th>
+      <th>Phone</th>
+      <th>Car</th>
+      <th>Service</th>
+      <th>Date</th>
+    </tr>
+  </table>
+  
+</section>
+
+<a href="https://wa.me/919876543210" class="whatsapp">💬</a>
+
+<footer>
+  <p>© 2026 Car Service Pro</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function initMap(){
+  let location = { lat: 9.9252, lng: 78.1198 }; // Madurai
+
+  let map = new google.maps.Map(document.getElementById("map"), {
+    zoom: 12,
+    center: location
+  });
+
+  new google.maps.Marker({
+    position: location,
+    map: map
+  });
+}
+</script>
+
+<script async
+src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap">
+</script>
+<script>
+    // Calculator Logic
+    document.getElementById('serviceSelect').addEventListener('change', function() {
+        document.getElementById('totalPrice').innerText = "₹" + this.value;
+    });
+
+    // Tracking Logic
+    function trackStatus() {
+        document.getElementById('statusResult').style.display = "block";
+    }
+
+    // Google Maps Initialization
+    function initMap() {
+        const location = { lat: 9.9252, lng: 78.1198 }; // Madurai
+        const map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 12,
+            center: location,
+            styles: [{ "featureType": "all", "stylers": [{ "invert_lightness": true }] }] // Dark mode map
+        });
+        new google.maps.Marker({ position: location, map: map });
+    }
+
+    
+</script>
+<div style="height: 120px;" class="mobile-spacer"></div>
+
+<style>
+@media (max-width: 768px) {
+    .mobile-spacer { height: 150px !important; }
+}
+
+</style>
+
+
+</body>
+</html>
+
